@@ -1,0 +1,8 @@
+# command: cc -std=c11 -Wall -Wextra -O2 y2038.c -o y2038 && ./y2038
+# compiler: Apple clang version 17.0.0 (clang-1700.0.13.5)
+# host: Darwin arm64
+# date run (UTC): 2026-12-21T19:21:22Z
+sizeof(time_t) = 8 bytes
+uint32 bits after +1 = 0x80000000
+before     2147483647  2038-01-19T03:14:07Z
+after     -2147483648  1901-12-13T20:45:52Z

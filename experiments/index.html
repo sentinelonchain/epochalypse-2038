@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Experiments — Epochalypse ($2038)</title>
+<meta name="description" content="Scripts and raw output for the three Year 2038 experiments.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<style>body{margin:0;padding:40px 22px;background:#060807;color:#e8e3d3;font:15px/1.7 ui-monospace,Menlo,Consolas,monospace}main{max-width:60ch}a{color:#5dfc9b}h1{font-weight:400;font-size:28px}h2{font-weight:400;font-size:18px;margin-top:2em}p{color:#a19d8f}</style>
+</head>
+<body><main>
+<p><a href="../">Back to the story</a></p>
+<h1>Experiments</h1>
+<p>Each folder has the script, a run script and the raw output exactly as captured.</p>
+<h2>A. C with int32_t</h2>
+<ul><li><a href="c-int32/y2038.c">y2038.c</a></li><li><a href="c-int32/run.sh">run.sh</a></li><li><a href="c-int32/output.txt">output.txt</a></li></ul>
+<h2>B. JavaScript (2147483647 + 1) | 0</h2>
+<ul><li><a href="js-int32/int32.js">int32.js</a></li><li><a href="js-int32/run.html">run.html</a></li><li><a href="js-int32/output.txt">output.txt</a></li></ul>
+<h2>C. MySQL TIMESTAMP boundary</h2>
+<ul><li><a href="mysql-timestamp/boundary.sql">boundary.sql</a></li><li><a href="mysql-timestamp/run.sh">run.sh</a></li><li><a href="mysql-timestamp/output.txt">output.txt</a></li></ul>
+</main></body></html>

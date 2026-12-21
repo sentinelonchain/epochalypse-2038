@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Epochalypse ($2038) — Y2K was the trailer</title>
+<meta name="description" content="A scroll story about the Year 2038 problem: signed 32-bit Unix time runs out at 2038-01-19T03:14:07Z. Live countdown, a bit-flip simulator and three real experiments.">
+<meta name="theme-color" content="#060807">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Epochalypse ($2038) — Y2K was the trailer">
+<meta property="og:description" content="Signed 32-bit Unix time runs out at 2038-01-19T03:14:07Z. A countdown, a simulator and three real experiments.">
+<meta property="og:image" content="https://sentinelonchain.github.io/epochalypse-2038/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A beige 1990s computer whose green screen counts down to 2038-01-19 03:14:07 UTC.">
+<meta property="og:url" content="https://sentinelonchain.github.io/epochalypse-2038/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://sentinelonchain.github.io/epochalypse-2038/">
+<link rel="preload" href="assets/fonts/JetBrainsMono-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+<script>document.documentElement.className = 'js';</script>
+<script src="assets/app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="loader" id="loader" aria-hidden="true">
+  <pre class="loader-text" id="loader-text"></pre>
+  <button class="loader-skip" id="loader-skip" type="button" tabindex="-1">Skip boot</button>
+</div>
+
+<header class="top">
+  <a class="mark" href="#ch01">Epochalypse <span class="mark-tick">($2038)</span></a>
+  <div class="top-right">
+    <button class="sound" id="sound" type="button" aria-pressed="false" hidden>Sound off</button>
+    <nav class="index" aria-label="Chapters">
+      <button class="index-toggle" id="index-toggle" type="button" aria-expanded="false" aria-controls="index-list" hidden><span id="index-count">01</span> / 05 <span class="index-word">chapters</span></button>
+      <ol class="index-list" id="index-list">
+        <li><a href="#ch01"><span class="n">01</span> Countdown</a></li>
+        <li><a href="#ch02"><span class="n">02</span> The bug</a></li>
+        <li><a href="#ch03"><span class="n">03</span> Simulator</a></li>
+        <li><a href="#ch04"><span class="n">04</span> Will it survive?</a></li>
+        <li><a href="#ch05"><span class="n">05</span> Ground rules</a></li>
+      </ol>
+    </nav>
+  </div>
+</header>
+
+<div class="thread" aria-hidden="true"><div class="thread-fill" id="thread-fill"></div></div>
+
+<main id="main">
+
+<!-- 01 -->
+<section class="chapter hero" id="ch01" aria-labelledby="h01">
+  <p class="chap"><span class="chap-n">01</span> Countdown</p>
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <h1 id="h01">Y2K was the <em>trailer.</em></h1>
+      <p class="lede">At <time datetime="2038-01-19T03:14:07Z">03:14:07 UTC on 19 January 2038</time>, a signed 32-bit count of seconds since 1970 runs out of room. This page counts down to that second.</p>
+    </div>
+
+    <figure class="pc" aria-labelledby="pc-cap">
+      <div class="monitor">
+        <div class="bezel">
+          <div class="screen" id="screen">
+            <p class="term-line"><span class="prompt">C:\&gt;</span> epoch --until 2038-01-19T03:14:07Z</p>
+            <div class="cd" id="countdown" role="timer" aria-label="Time left until 2038-01-19 03:14:07 UTC">
+              <div class="cd-cell"><span class="cd-num" id="cd-d">----</span><span class="cd-lab">days</span></div>
+              <div class="cd-cell"><span class="cd-num" id="cd-h">--</span><span class="cd-lab">hours</span></div>
+              <div class="cd-cell"><span class="cd-num" id="cd-m">--</span><span class="cd-lab">minutes</span></div>
+              <div class="cd-cell"><span class="cd-num" id="cd-s">--</span><span class="cd-lab">seconds</span></div>
+            </div>
+            <p class="term-line term-status" id="cd-status">Live countdown needs JavaScript. The deadline is fixed: 2038-01-19 03:14:07 UTC.</p>
+            <p class="term-line"><span class="prompt">C:\&gt;</span> <span class="cursor" aria-hidden="true">_</span></p>
+          </div>
+        </div>
+        <div class="chin" aria-hidden="true">
+          <span class="badge">EPOCH&nbsp;2038</span>
+          <span class="knobs"><i></i><i></i></span>
+          <span class="led"></span>
+        </div>
+      </div>
+      <div class="neck" aria-hidden="true"></div>
+      <div class="case" aria-hidden="true">
+        <span class="bay floppy"><i></i></span>
+        <span class="bay cdrom"></span>
+        <span class="vents"></span>
+        <span class="power"></span>
+      </div>
+      <figcaption id="pc-cap" class="pc-cap">Days, hours, minutes and seconds left until signed 32-bit Unix time tops out.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 02 -->
+<section class="chapter" id="ch02" aria-labelledby="h02">
+  <p class="chap"><span class="chap-n">02</span> The bug</p>
+  <h2 id="h02">One second too far, <em>sixty-eight years back.</em></h2>
+  <div class="prose">
+    <p>Unix systems keep time as a count of seconds since 1970-01-01 00:00:00 UTC. Many older programs, file formats and database columns store that count in a <strong>signed 32-bit integer</strong>. The biggest number it can hold is <code>2147483647</code>.</p>
+    <p>That number is <time datetime="2038-01-19T03:14:07Z">2038-01-19 03:14:07 UTC</time>. Add one second and a signed 32-bit counter can wrap to <code>-2147483648</code>, which a computer reads as <time datetime="1901-12-13T20:45:52Z">1901-12-13 20:45:52 UTC</time>.</p>
+    <p>Only affected systems do this: ones that still store or convert time as a signed 32-bit number. Systems that use 64-bit time keep counting normally. The hard part is finding the old code paths, devices and data formats that still use 32 bits.</p>
+  </div>
+  <div class="bits-figure" role="img" aria-label="Before: 2147483647, bits 0 followed by 31 ones, 2038-01-19 03:14:07 UTC. After adding one: -2147483648, bits 1 followed by 31 zeros, 1901-12-13 20:45:52 UTC.">
+    <div class="bf-row"><span class="bf-bits">0111 1111 1111 1111 1111 1111 1111 1111</span><span class="bf-val">2147483647</span><span class="bf-date">2038-01-19 03:14:07Z</span></div>
+    <div class="bf-row bf-after"><span class="bf-bits">1000 0000 0000 0000 0000 0000 0000 0000</span><span class="bf-val">-2147483648</span><span class="bf-date">1901-12-13 20:45:52Z</span></div>
+  </div>
+</section>
+
+<!-- 03 -->
+<section class="chapter" id="ch03" aria-labelledby="h03">
+  <p class="chap"><span class="chap-n">03</span> Simulator</p>
+  <h2 id="h03">Press the button. <em>Watch 1901 arrive.</em></h2>
+  <p class="prose">A pretend signed 32-bit clock, four seconds from the limit. Each press adds one second. This is drawing only: it never reads or changes any real clock.</p>
+
+  <div class="sim" id="sim">
+    <div class="sim-bits" id="sim-bits" aria-hidden="true"></div>
+    <p class="sim-sign" aria-hidden="true"><span>sign bit</span></p>
+    <dl class="sim-read">
+      <div><dt>int32 value</dt><dd id="sim-val">2147483644</dd></div>
+      <div><dt>reads as (UTC)</dt><dd id="sim-date">2038-01-19 03:14:04</dd></div>
+    </dl>
+    <p class="sim-status" id="sim-status" role="status" aria-live="polite">Four seconds to the limit.</p>
+    <div class="sim-actions">
+      <button class="btn btn-go" id="sim-step" type="button">Add one second</button>
+      <button class="btn" id="sim-reset" type="button">Reset</button>
+    </div>
+    <p class="nojs-note">The simulator needs JavaScript. Chapter 02 shows the same flip as a still.</p>
+  </div>
+</section>
+
+<!-- 04 -->
+<section class="chapter" id="ch04" aria-labelledby="h04">
+  <p class="chap"><span class="chap-n">04</span> Will it survive?</p>
+  <h2 id="h04">Three tests, <em>actually run.</em></h2>
+  <p class="prose">Each test below was run once on a Mac (Apple silicon). The output is copied from the saved raw output, not written by hand. Scripts and full logs are in <a href="experiments/">/experiments</a>.</p>
+
+  <div class="exps">
+    <article class="exp" aria-labelledby="exp-a">
+      <header class="exp-head">
+        <h3 id="exp-a"><span class="exp-k">A</span> C with <code>int32_t</code></h3>
+        <p class="status status-wrap">Ran: wrapped to 1901</p>
+      </header>
+      <pre class="code"><code>int32_t  before = INT32_MAX;
+uint32_t u      = (uint32_t)before + 1u; /* defined */
+int32_t  after  = (int32_t)u;  /* implementation-defined */</code></pre>
+      <dl class="meta">
+        <div><dt>Command</dt><dd><code>cc -std=c11 -Wall -Wextra -O2 y2038.c -o y2038 &amp;&amp; ./y2038</code></dd></div>
+        <div><dt>Version</dt><dd>Apple clang 17.0.0 (clang-1700.0.13.5), Darwin arm64</dd></div>
+        <div><dt>Date run</dt><dd><time datetime="2026-12-21T19:21:22Z">2026-12-21 19:21:22 UTC</time></dd></div>
+      </dl>
+      <p class="out-label">Actual output</p>
+      <pre class="out"><samp>sizeof(time_t) = 8 bytes
+uint32 bits after +1 = 0x80000000
+before     2147483647  2038-01-19T03:14:07Z
+after     -2147483648  1901-12-13T20:45:52Z</samp></pre>
+      <p class="note">The addition is done in <code>uint32_t</code> to avoid signed-overflow undefined behaviour. Converting the result back to <code>int32_t</code> is implementation-defined in C; this compiler keeps the two's-complement bits. The host's own <code>time_t</code> is 64-bit, so only the deliberate 32-bit value wraps.</p>
+      <p class="files"><a href="experiments/c-int32/y2038.c">Source</a> · <a href="experiments/c-int32/run.sh">run.sh</a> · <a href="experiments/c-int32/output.txt">Raw output</a></p>
+    </article>
+
+    <article class="exp" aria-labelledby="exp-b">
+      <header class="exp-head">
+        <h3 id="exp-b"><span class="exp-k">B</span> JavaScript <code>| 0</code></h3>
+        <p class="status status-wrap">Ran: wrapped to 1901</p>
+      </header>
+      <pre class="code"><code>(2147483647 + 1) | 0</code></pre>
+      <dl class="meta">
+        <div><dt>Command</dt><dd>Open <code>experiments/js-int32/run.html</code> in a browser</dd></div>
+        <div><dt>Version</dt><dd>Chromium 156.0.8078.129 (V8). Node.js was not installed, so it ran in a browser.</dd></div>
+        <div><dt>Date run</dt><dd><time datetime="2026-12-21T19:21:36Z">2026-12-21 19:21:36 UTC</time></dd></div>
+      </dl>
+      <p class="out-label">Actual output</p>
+      <pre class="out"><samp>expression: (2147483647 + 1) | 0
+result: -2147483648
+before as date: 2038-01-19T03:14:07.000Z
+after as date:  1901-12-13T20:45:52.000Z
+plain Number (no |0): 2147483648</samp></pre>
+      <p class="note">Plain JavaScript numbers do not wrap at this size. Bitwise operators convert to signed 32-bit first, so code that uses <code>| 0</code> on timestamps can wrap.</p>
+      <p class="files"><a href="experiments/js-int32/int32.js">Source</a> · <a href="experiments/js-int32/run.html">run.html</a> · <a href="experiments/js-int32/output.txt">Raw output</a></p>
+    </article>
+
+    <article class="exp" aria-labelledby="exp-c">
+      <header class="exp-head">
+        <h3 id="exp-c"><span class="exp-k">C</span> MySQL <code>TIMESTAMP</code></h3>
+        <p class="status status-reject">Ran: insert rejected</p>
+      </header>
+      <pre class="code"><code>SET SESSION time_zone = '+00:00';
+SET SESSION sql_mode = 'STRICT_ALL_TABLES,...';
+CREATE TABLE t (id INT PRIMARY KEY,
+  ts TIMESTAMP NULL, dt DATETIME NULL);
+INSERT INTO t VALUES (1,'2038-01-19 03:14:07','2038-01-19 03:14:07');
+INSERT INTO t VALUES (2,'2038-01-19 03:14:08',NULL);
+INSERT INTO t VALUES (3,NULL,'2038-01-19 03:14:08');</code></pre>
+      <dl class="meta">
+        <div><dt>Command</dt><dd><code>mysql --force -vvv &lt; boundary.sql</code> on a throwaway local server (socket only, deleted after)</dd></div>
+        <div><dt>Version</dt><dd>MySQL Community Server 8.4.9, macOS 15 arm64</dd></div>
+        <div><dt>Date run</dt><dd><time datetime="2026-12-21T19:23:07Z">2026-12-21 19:23:07 UTC</time></dd></div>
+      </dl>
+      <p class="out-label">Actual output (excerpt)</p>
+      <pre class="out"><samp>INSERT INTO t VALUES (2, '2038-01-19 03:14:08', NULL)
+ERROR 1292 (22007) at line 13: Incorrect datetime value: '2038-01-19 03:14:08' for column 'ts' at row 1
+
++----+---------------------+---------------------+------------+
+| id | ts                  | dt                  | ts_epoch   |
++----+---------------------+---------------------+------------+
+|  1 | 2038-01-19 03:14:07 | 2038-01-19 03:14:07 | 2147483647 |
+|  3 | NULL                | 2038-01-19 03:14:08 |       NULL |
++----+---------------------+---------------------+------------+</samp></pre>
+      <p class="note">The <code>TIMESTAMP</code> column does not wrap here: in strict mode it refuses the value after the limit. <code>DATETIME</code> accepts it. The same run showed <code>UNIX_TIMESTAMP()</code> and <code>FROM_UNIXTIME()</code> handling 2147483648 on this 64-bit build; see the raw output.</p>
+      <p class="files"><a href="experiments/mysql-timestamp/boundary.sql">boundary.sql</a> · <a href="experiments/mysql-timestamp/run.sh">run.sh</a> · <a href="experiments/mysql-timestamp/output.txt">Raw output</a></p>
+    </article>
+  </div>
+</section>
+
+<!-- 05 -->
+<section class="chapter rules" id="ch05" aria-labelledby="h05">
+  <p class="chap"><span class="chap-n">05</span> Ground rules</p>
+  <h2 id="h05">Test only systems you own. <em>Never production.</em></h2>
+  <div class="prose">
+    <p>If you want to try any of this, use a disposable machine, VM or container that you control. Fake the clock inside that sandbox, never on a shared server. Then look for the usual suspects: 32-bit <code>time_t</code>, casts to <code>int</code>, <code>| 0</code> on timestamps, and <code>TIMESTAMP</code> columns holding far-future dates.</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <p class="foot-main">A meme project. Not financial advice.</p>
+  <p class="foot-links"><a href="https://github.com/sentinelonchain/epochalypse-2038">Source on GitHub</a> · <a href="experiments/">Experiment files</a></p>
+</footer>
+</body>
+</html>

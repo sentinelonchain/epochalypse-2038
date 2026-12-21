@@ -1,0 +1,133 @@
+# command: mysql --no-defaults -uroot --socket=<tmp> --force -vvv < boundary.sql
+# server: mysqld  Ver 8.4.9 for macos15 on arm64 (MySQL Community Server - GPL)
+# host: Darwin arm64
+# date run (UTC): 2026-12-21T19:23:07Z
+--------------
+-- Epochalypse experiment C: MySQL TIMESTAMP column at the 2038 boundary.
+--------------
+
+Query OK, 0 rows affected (0.00 sec)
+
+--------------
+-- Run in a disposable local instance only. Never production.
+--------------
+
+Query OK, 0 rows affected (0.00 sec)
+
+--------------
+SELECT VERSION() AS version
+--------------
+
++---------+
+| version |
++---------+
+| 8.4.9   |
++---------+
+1 row in set (0.00 sec)
+
+--------------
+SET SESSION time_zone = '+00:00'
+--------------
+
+Query OK, 0 rows affected (0.00 sec)
+
+--------------
+SET SESSION sql_mode = 'STRICT_ALL_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION'
+--------------
+
+Query OK, 0 rows affected (0.00 sec)
+
+--------------
+SELECT @@session.time_zone AS tz, @@session.sql_mode AS sql_mode
+--------------
+
++--------+--------------------------------------------------------------------------------------------------+
+| tz     | sql_mode                                                                                         |
++--------+--------------------------------------------------------------------------------------------------+
+| +00:00 | STRICT_ALL_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION |
++--------+--------------------------------------------------------------------------------------------------+
+1 row in set (0.00 sec)
+
+--------------
+CREATE DATABASE epoch_test
+--------------
+
+Query OK, 1 row affected (0.00 sec)
+
+--------------
+CREATE TABLE t (id INT PRIMARY KEY, ts TIMESTAMP NULL, dt DATETIME NULL)
+--------------
+
+Query OK, 0 rows affected (0.00 sec)
+
+--------------
+-- last representable second
+--------------
+
+Query OK, 0 rows affected (0.00 sec)
+
+--------------
+INSERT INTO t VALUES (1, '2038-01-19 03:14:07', '2038-01-19 03:14:07')
+--------------
+
+Query OK, 1 row affected (0.01 sec)
+
+--------------
+-- one second later: TIMESTAMP column
+--------------
+
+Query OK, 0 rows affected (0.00 sec)
+
+--------------
+INSERT INTO t VALUES (2, '2038-01-19 03:14:08', NULL)
+--------------
+
+ERROR 1292 (22007) at line 13: Incorrect datetime value: '2038-01-19 03:14:08' for column 'ts' at row 1
+--------------
+-- one second later: DATETIME column (no epoch storage)
+--------------
+
+Query OK, 0 rows affected (0.00 sec)
+
+--------------
+INSERT INTO t VALUES (3, NULL, '2038-01-19 03:14:08')
+--------------
+
+Query OK, 1 row affected (0.00 sec)
+
+--------------
+SELECT id, ts, dt, UNIX_TIMESTAMP(ts) AS ts_epoch FROM t ORDER BY id
+--------------
+
++----+---------------------+---------------------+------------+
+| id | ts                  | dt                  | ts_epoch   |
++----+---------------------+---------------------+------------+
+|  1 | 2038-01-19 03:14:07 | 2038-01-19 03:14:07 | 2147483647 |
+|  3 | NULL                | 2038-01-19 03:14:08 |       NULL |
++----+---------------------+---------------------+------------+
+2 rows in set (0.00 sec)
+
+--------------
+-- functions (not columns) on a 64-bit build
+--------------
+
+Query OK, 0 rows affected (0.00 sec)
+
+--------------
+SELECT UNIX_TIMESTAMP('2038-01-19 03:14:08') AS unix_ts_fn, FROM_UNIXTIME(2147483648) AS from_unixtime_fn
+--------------
+
++------------+---------------------+
+| unix_ts_fn | from_unixtime_fn    |
++------------+---------------------+
+| 2147483648 | 2038-01-19 03:14:08 |
++------------+---------------------+
+1 row in set (0.00 sec)
+
+--------------
+DROP DATABASE epoch_test
+--------------
+
+Query OK, 1 row affected (0.00 sec)
+
+Bye

@@ -1,0 +1,8 @@
+# command: open experiments/js-int32/run.html in a browser (served via python3 -m http.server)
+# engine: Chromium 156 (V8) — Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Claude/19.28495.1 Chrome/156.0.8078.129 Safari/537.36
+# date run (UTC): 2026-12-21T19:21:36.646Z
+expression: (2147483647 + 1) | 0
+result: -2147483648
+before as date: 2038-01-19T03:14:07.000Z
+after as date:  1901-12-13T20:45:52.000Z
+plain Number (no |0): 2147483648
